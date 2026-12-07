@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello, world! — はじめての一歩を、もっと楽しく。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-50: #fff5f8;
+      --pink-100: #ffe4ee;
+      --pink-200: #ffc6dc;
+      --pink-300: #ff99c0;
+      --pink-400: #ff66a1;
+      --pink-500: #f43f85;
+      --pink-600: #d9266b;
+      --lavender-100: #f3e8ff;
+      --lavender-400: #c084fc;
+      --mint-100: #dcfce7;
+      --mint-500: #22c55e;
+      --cream: #fffbfc;
+      --text-main: #33252d;
+      --text-sub: #6b5360;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --shadow-soft: 0 14px 36px rgba(244, 63, 133, 0.14);
+      --shadow-hover: 0 20px 44px rgba(244, 63, 133, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 10%, #ffd6e7 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, #f3e8ff 0%, transparent 34%),
+        radial-gradient(circle at 75% 82%, #ffe4ee 0%, transparent 38%),
+        var(--cream);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Floating decorative sparkles */
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--pink-300);
+      opacity: 0.55;
+      animation: floatSparkle 6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-14px) rotate(12deg) scale(1.12); }
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 251, 252, 0.78);
+      border-bottom: 1px solid rgba(255, 198, 220, 0.5);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--pink-600);
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(244, 63, 133, 0.3);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 26px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--pink-500);
+    }
+
+    .nav-cta {
+      background: var(--pink-500);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(244, 63, 133, 0.28);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--pink-600);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .student-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--pink-200);
+      color: var(--pink-600);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(255, 102, 161, 0.12);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(120deg, var(--pink-500), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 15px 30px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(244, 63, 133, 0.34);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(244, 63, 133, 0.44);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--pink-600);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid var(--pink-200);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--pink-50);
+      border-color: var(--pink-400);
+    }
+
+    /* Character Showcase Card */
+    .mascot-card {
+      background: var(--card-bg);
+      border: 2px solid #fff;
+      border-radius: 32px;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      position: relative;
+    }
+
+    .mascot-bubble {
+      background: #fff;
+      border: 2px solid var(--pink-200);
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      position: relative;
+      box-shadow: 0 6px 16px rgba(244, 63, 133, 0.08);
+    }
+
+    .mascot-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: var(--pink-200) transparent transparent;
+    }
+
+    .mascot-stage {
+      background: linear-gradient(180deg, #ffeaf2 0%, #f8efff 100%);
+      border-radius: 24px;
+      padding: 18px 12px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mascot-svg {
+      width: 100%;
+      max-width: 270px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      animation: gentleBounce 3.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .mascot-caption {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .mascot-caption strong {
+      color: var(--pink-600);
+    }
+
+    /* Section Commons */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      background: var(--pink-100);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-sub);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 2px solid #fff;
+      border-radius: 26px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, var(--pink-100), var(--lavender-100));
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--text-sub);
+    }
+
+    /* Interactive Demo Section */
+    .demo-box {
+      background: #fff;
+      border: 2px solid var(--pink-200);
+      border-radius: 32px;
+      padding: 34px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .editor-pane {
+      background: #2b2129;
+      color: #ffeef5;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.r { background: #ff7eb3; }
+    .dot.y { background: #ffd166; }
+    .dot.g { background: #80ed99; }
+
+    .file-name {
+      margin-left: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #d8b4c6;
+    }
+
+    textarea#code-input {
+      width: 100%;
+      flex: 1;
+      min-height: 150px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 198, 220, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      color: #ffd6e7;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+    }
+
+    textarea#code-input:focus {
+      border-color: var(--pink-400);
+    }
+
+    .editor-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffd6e7;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preset-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .run-btn {
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(244, 63, 133, 0.4);
+      transition: transform 0.18s;
+    }
+
+    .run-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .output-pane {
+      background: var(--pink-50);
+      border: 2px dashed var(--pink-200);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .console-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      margin-bottom: 10px;
+    }
+
+    .console-screen {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 92px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink-600);
+      border: 1px solid var(--pink-100);
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+
+    .companion-reply {
+      margin-top: 16px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      border-left: 5px solid var(--pink-400);
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .companion-reply span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--pink-500);
+      margin-bottom: 3px;
+    }
+
+    /* Developer Story (Student Creator) */
+    .story-card {
+      background: linear-gradient(135deg, #fff 0%, #fff2f7 100%);
+      border: 2px solid #fff;
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .student-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--pink-300), var(--lavender-400));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(244, 63, 133, 0.25);
+    }
+
+    .story-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .story-meta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      margin-bottom: 12px;
+    }
+
+    .story-card p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    /* Download / CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--pink-400), #ec4899 55%, #a855f7);
+      border-radius: 34px;
+      padding: 52px 32px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 20px 44px rgba(244, 63, 133, 0.32);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      opacity: 0.94;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-size: 1rem;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--pink-600);
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 16px 34px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      background: var(--text-main);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 48px;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .demo-box,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .student-avatar {
+        margin: 0 auto;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Background Sparkles -->
+  <div class="bg-deco" aria-hidden="true">
+    <span class="sparkle" style="top: 12%; left: 6%; font-size: 1.5rem;">✦</span>
+    <span class="sparkle" style="top: 26%; right: 8%; font-size: 1.8rem; animation-delay: 1.2s;">♡</span>
+    <span class="sparkle" style="top: 58%; left: 4%; font-size: 1.3rem; animation-delay: 2.1s;">✿</span>
+    <span class="sparkle" style="top: 76%; right: 7%; font-size: 1.6rem; animation-delay: 0.7s;">✦</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">&gt;_</span>
+        <span>Hello, world!</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#features">アプリの特徴</a></li>
+          <li><a href="#demo">おためし実行</a></li>
+          <li><a href="#story">開発ストーリー</a></li>
+          <li><a href="#download" class="nav-cta">無料で使ってみる</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="student-tag">🎓 情報系学生の個人開発プロジェクト v1.0</div>
+          <h1>
+            最初の1行を、<br>
+            <span class="accent">Hello, world!</span> から<br>
+            ワクワクに変えよう。
+          </h1>
+          <p>
+            プログラミングを始めたいけれど、黒い画面はちょっと怖い——。そんな声から生まれた、やさしい学習サポートアプリです。桜色の髪がトレードマークのナビゲーター「ハル」と一緒に、楽しくコードの世界へ飛び込もう！
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn-primary">▶ ブラウザで体験する</a>
+            <a href="#features" class="btn-secondary">機能を見る</a>
+          </div>
+        </div>
+
+        <!-- Original Illustrated Character Card (Pink-haired anime-style mascot) -->
+        <div class="mascot-card">
+          <div class="mascot-bubble" id="hero-bubble">
+            「ようこそ！最初の一歩、いっしょに踏み出そうね♪」
+          </div>
+          <div class="mascot-stage">
+            <svg class="mascot-svg" viewBox="0 0 300 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ピンク色のロングヘアとリボンをつけたナビゲーターキャラクター「ハル」のイラスト">
+              <defs>
+                <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff9ec7"/>
+                  <stop offset="55%" stop-color="#ff6fa8"/>
+                  <stop offset="100%" stop-color="#e84a8a"/>
+                </linearGradient>
+                <linearGradient id="hairHighlight" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffd6e8" stop-opacity="0.1"/>
+                  <stop offset="50%" stop-color="#fff0f6" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#ffd6e8" stop-opacity="0.1"/>
+                </linearGradient>
+                <linearGradient id="uniformGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#ffe8f1"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Back Long Pink Hair -->
+              <path d="M68 125 C50 185, 48 255, 72 295 C95 280, 102 250, 108 225 L192 225 C198 250, 205 280, 228 295 C252 255, 250 185, 232 125 Z" fill="url(#hairGrad)"/>
+
+              <!-- Twin Side Locks -->
+              <path d="M84 135 C72 180, 75 235, 92 268 C102 245, 104 205, 106 165 Z" fill="#ff7eb3"/>
+              <path d="M216 135 C228 180, 225 235, 208 268 C198 245, 196 205, 194 165 Z" fill="#ff7eb3"/>
+
+              <!-- Sailor / Cardigan Outfit -->
+              <path d="M92 238 C98 214, 122 206, 150 206 C178 206, 202 214, 208 238 L224 310 L76 310 Z" fill="url(#uniformGrad)" stroke="#ffc2da" stroke-width="2"/>
+              <!-- Sailor Collar -->
+              <path d="M112 208 L150 246 L188 208 L174 204 L150 228 L126 204 Z" fill="#ff66a1"/>
+              <!-- Chest Ribbon -->
+              <path d="M150 236 L132 226 L136 246 Z" fill="#c084fc"/>
+              <path d="M150 236 L168 226 L164 246 Z" fill="#c084fc"/>
+              <circle cx="150" cy="237" r="5" fill="#fff"/>
+
+              <!-- Neck -->
+              <rect x="140" y="186" width="20" height="24" rx="8" fill="#ffe4d6"/>
+
+              <!-- Face Base -->
+              <path d="M96 124 C96 82, 204 82, 204 124 C204 168, 178 194, 150 194 C122 194, 96 168, 96 124 Z" fill="#ffece2"/>
+
+              <!-- Soft Blush -->
+              <ellipse cx="116" cy="154" rx="11" ry="6" fill="#ff9ebb" opacity="0.55"/>
+              <ellipse cx="184" cy="154" rx="11" ry="6" fill="#ff9ebb" opacity="0.55"/>
+
+              <!-- Anime Eyes -->
+              <g>
+                <!-- Left Eye -->
+                <ellipse cx="125" cy="138" rx="11" ry="13" fill="#4a2545"/>
+                <ellipse cx="125" cy="142" rx="8" ry="7" fill="#f43f85"/>
+                <circle cx="121" cy="133" r="4" fill="#ffffff"/>
+                <circle cx="129" cy="143" r="2" fill="#ffffff"/>
+                <path d="M111 131 Q125 121 138 131" fill="none" stroke="#3b1d36" stroke-width="3.2" stroke-linecap="round"/>
+
+                <!-- Right Eye -->
+                <ellipse cx="175" cy="138" rx="11" ry="13" fill="#4a2545"/>
+                <ellipse cx="175" cy="142" rx="8" ry="7" fill="#f43f85"/>
+                <circle cx="171" cy="133" r="4" fill="#ffffff"/>
+                <circle cx="179" cy="143" r="2" fill="#ffffff"/>
+                <path d="M162 131 Q175 121 189 131" fill="none" stroke="#3b1d36" stroke-width="3.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Eyebrows -->
+              <path d="M115 117 Q125 113 134 117" fill="none" stroke="#c94b82" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M166 117 Q175 113 185 117" fill="none" stroke="#c94b82" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Cute Smile -->
+              <path d="M142 165 Q150 174 158 165" fill="none" stroke="#d94e78" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- Front Hair & Bangs -->
+              <path d="M84 134 C82 72, 118 46, 150 46 C182 46, 218 72, 216 134 C208 112, 200 98, 192 92 C190 112, 184 124, 178 128 C176 110, 170 96, 162 88 C158 108, 152 122, 146 128 C142 110, 136 96, 130 88 C124 106, 118 120, 112 126 C106 108, 100 98, 94 94 C90 108, 86 120, 84 134 Z" fill="url(#hairGrad)"/>
+
+              <!-- Hair Halo Highlight -->
+              <path d="M104 92 Q150 82 196 92" fill="none" stroke="url(#hairHighlight)" stroke-width="7" stroke-linecap="round"/>
+
+              <!-- Ahoge (Top Hair Strand) -->
+              <path d="M150 48 C146 28, 166 20, 172 34 C162 32, 156 38, 155 48 Z" fill="#ff7eb3"/>
+
+              <!-- Hairpin Accessory (Code Bracket Motif) -->
+              <g transform="translate(186, 86) rotate(16)">
+                <rect x="0" y="0" width="26" height="14" rx="7" fill="#fff" stroke="#f43f85" stroke-width="2"/>
+                <text x="13" y="10.5" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#f43f85">&lt;/&gt;</text>
+              </g>
+            </svg>
+          </div>
+          <p class="mascot-caption">専属ナビゲーター：<strong>ハル（Haru）</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">FEATURES</span>
+          <h2>初心者がつまずかない3つの工夫</h2>
+          <p>「環境構築で挫折した」「エラー文が英語で怖い」——学生自身の経験から、本当に欲しかった機能を詰め込みました。</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🌸</div>
+            <h3>インストール不要ですぐ実行</h3>
+            <p>面倒な初期設定はゼロ。アプリを開いた瞬間からエディタが立ち上がり、わずか3秒で最初の「Hello, world!」を動かせます。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>やさしいエラー翻訳ガイド</h3>
+            <p>赤いエラー文字が出ても大丈夫。ハルが「どこを直せばいいか」を日本語の会話形式でわかりやすくヒントを出してくれます。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎀</div>
+            <h3>1日5分のステップアップ課題</h3>
+            <p>文字の表示から計算、ちょっとしたおみくじ作りまで。小さな達成感を積み重ねながら自然に基礎が身につきます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">TRY IT NOW</span>
+          <h2>ミニ体験コーナー</h2>
+          <p>メッセージを変えて「▶ 実行する」を押してみよう！ハルが反応してくれます。</p>
+        </div>
+
+        <div class="demo-box">
+          <div class="editor-pane">
+            <div class="window-dots">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+              <span class="file-name">first_step.hello</span>
+            </div>
+            <textarea id="code-input" aria-label="コード入力欄">print("Hello, world!")</textarea>
+            <div class="editor-footer">
+              <div>
+                <button type="button" class="preset-btn" onclick="setPreset('print(&quot;Hello, world!&quot;)')">基本</button>
+                <button type="button" class="preset-btn" onclick="setPreset('print(&quot;はじめまして、プログラミング！&quot;)')">日本語</button>
+                <button type="button" class="preset-btn" onclick="setPreset('print(100 + 23)')">計算</button>
+              </div>
+              <button type="button" class="run-btn" onclick="runDemo()">▶ 実行する</button>
+            </div>
+          </div>
+
+          <div class="output-pane">
+            <div>
+              <div class="console-label">OUTPUT CONSOLE</div>
+              <div class="console-screen" id="console-output">Hello, world!</div>
+            </div>
+            <div class="companion-reply">
+              <span>🌸 ハルからのメッセージ</span>
+              <div id="haru-message">完璧！世界への第一歩、大成功だよ！次は好きな言葉を表示させてみよう♪</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Story -->
+    <section id="story">
+      <div class="container">
+        <div class="story-card">
+          <div class="student-avatar" aria-hidden="true">👩‍💻</div>
+          <div>
+            <div class="story-meta">CREATOR'S NOTE — 情報工学科 2年 制作</div>
+            <h3>「画面に文字が出た瞬間の感動を、もっと多くの人に届けたくて」</h3>
+            <p>
+              私が初めてプログラムを書いたとき、画面に「Hello, world!」と表示されただけで胸が高鳴りました。その一方で、周りに「興味はあるけど難しそう」と諦めてしまう友人が多かったことから、見るだけで気分が明るくなるデザインと、隣で応援してくれる存在がいる学習アプリを個人開発で形にしました。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="download">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>さあ、あなたの「Hello, world!」を始めよう</h2>
+          <p>登録不要・完全無料で公開中。PCでもタブレットでもすぐに試せます。</p>
+          <button type="button" class="btn-white" onclick="triggerDownload()">
+            ✨ アプリを起動する（デモ版 v1.0）
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Hello, world! Student Indie Project. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function setPreset(code) {
+      document.getElementById('code-input').value = code;
+      runDemo();
+    }
+
+    function runDemo() {
+      const raw = document.getElementById('code-input').value.trim();
+      const outputEl = document.getElementById('console-output');
+      const haruEl = document.getElementById('haru-message');
+      const bubbleEl = document.getElementById('hero-bubble');
+
+      const strMatch = raw.match(/^print\(\s*["'](.+)["']\s*\)$/);
+      const mathMatch = raw.match(/^print\(\s*([0-9+\-*/().\s]+)\s*\)$/);
+
+      if (strMatch) {
+        const text = strMatch[1];
+        outputEl.style.color = '#d9266b';
+        outputEl.textContent = text;
+        if (text.toLowerCase().includes('hello')) {
+          haruEl.textContent = 'わぁっ、王道の「Hello, world!」だね！最高のはじまりだよ♪';
+        } else {
+          haruEl.textContent = `「${text}」って表示できたね！自分の言葉が画面に出るとうれしいよね！`;
+        }
+        bubbleEl.textContent = '「ナイス実行！その調子だよ〜♪」';
+      } else if (mathMatch) {
+        try {
+          const result = Function('"use strict";return (' + mathMatch[1] + ')')();
+          outputEl.style.color = '#d9266b';
+          outputEl.textContent = String(result);
+          haruEl.textContent = `計算結果は ${result}！コンピュータって計算も一瞬でできちゃうんだよね✨`;
+          bubbleEl.textContent = '「計算もバッチリだね！」';
+        } catch (e) {
+          showGentleError();
+        }
+      } else {
+        showGentleError();
+      }
+    }
+
+    function showGentleError() {
+      const outputEl = document.getElementById('console-output');
+      const haruEl = document.getElementById('haru-message');
+      outputEl.style.color = '#9333ea';
+      outputEl.textContent = 'ヒント: print("好きな文字") の形で書いてみよう！';
+      haruEl.textContent = 'おっと、カッコや「" "」が抜けているかも？上のボタンからお手本も試せるよ！';
+    }
+
+    function triggerDownload() {
+      const toast = document.getElementById('toast');
+      toast.textContent = '🌸 「Hello, world! v1.0」の起動準備ができました！（架空アプリデモ）';
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
